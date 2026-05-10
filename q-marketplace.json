@@ -1,0 +1,13 @@
+{
+  "version": "2", "kind": "visman", "id": "visman-furniture",
+  "name": "VisMan Furniture",
+  "description": "Reusable 3D furniture components — chair, table, sofa, bed, and shelf.",
+  "category": "visman-components", "author": "ask-q-ai",
+  "tags": ["visman", "threejs", "components", "household", "furniture", "interior"],
+  "entry": { "path": "components/furniture.yaml", "type": "visman-components" },
+  "sources": [
+    { "path": "components/furniture.yaml", "type": "visman-components" },
+    { "path": "scenes/living-room-demo.yaml", "type": "visman-scene" },
+    { "path": "scenes/furniture-showroom-demo.yaml", "type": "visman-scene" }
+  ]
+}

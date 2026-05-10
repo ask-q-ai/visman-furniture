@@ -1,0 +1,176 @@
+viewport:
+  width: 960
+  height: 640
+  fit: contain
+  align: center
+
+camera:
+  position:
+    x: 0
+    y: 4
+    z: 10
+  target:
+    x: 0
+    y: 0.8
+    z: 0
+
+lights:
+  - type: ambient
+    intensity: 0.6
+    color: 16777215
+  - type: directional
+    position:
+      x: 6
+      y: 10
+      z: 8
+    intensity: 1.0
+    color: 16763904
+  - type: directional
+    position:
+      x: -4
+      y: 6
+      z: -2
+    intensity: 0.4
+    color: 16777215
+
+objects:
+  # ── Floor plane ───────────────────────────────────────────────────────────────
+  - id: floor
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: -0.08
+      z: 0
+    size:
+      width: 12
+      height: 0.16
+      depth: 10
+    material:
+      color: "#C8A878"
+      roughness: 0.9
+      metalness: 0.0
+    tags: ["background"]
+
+  # ── Back wall ─────────────────────────────────────────────────────────────────
+  - id: back-wall
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: 1.5
+      z: -5
+    size:
+      width: 12
+      height: 3.2
+      depth: 0.12
+    material:
+      color: "#E8E0D4"
+      roughness: 0.95
+      metalness: 0.0
+    tags: ["background"]
+
+  # ── Sofa (centre-back) ────────────────────────────────────────────────────────
+  - id: sofa-main
+    from:
+      path: ../components/furniture.yaml
+      name: sofa
+    position:
+      x: 0
+      y: 0
+      z: -2.5
+    bindings:
+      fabricColor: "#8B7355"
+      cushionCount: 3
+    tags: ["furniture", "main"]
+
+  # ── Coffee table ──────────────────────────────────────────────────────────────
+  - id: coffee-table
+    from:
+      path: ../components/furniture.yaml
+      name: table
+    position:
+      x: 0
+      y: 0
+      z: 0
+    bindings:
+      topColor: "#6B4C2A"
+      legColor: "#4A3520"
+      shape: "square"
+    tags: ["furniture", "main"]
+
+  # ── Chair left ────────────────────────────────────────────────────────────────
+  - id: chair-left
+    from:
+      path: ../components/furniture.yaml
+      name: chair
+    position:
+      x: -3.2
+      y: 0
+      z: -0.5
+    bindings:
+      seatColor: "#7A6045"
+      legColor: "#4A3520"
+      withArmrests: true
+    tags: ["furniture", "main"]
+
+  # ── Chair right ───────────────────────────────────────────────────────────────
+  - id: chair-right
+    from:
+      path: ../components/furniture.yaml
+      name: chair
+    position:
+      x: 3.2
+      y: 0
+      z: -0.5
+    bindings:
+      seatColor: "#7A6045"
+      legColor: "#4A3520"
+      withArmrests: true
+    tags: ["furniture", "main"]
+
+  # ── Shelf (back wall left) ────────────────────────────────────────────────────
+  - id: bookshelf
+    from:
+      path: ../components/furniture.yaml
+      name: shelf
+    position:
+      x: -4.2
+      y: 0
+      z: -4.6
+    bindings:
+      woodColor: "#7B4F2A"
+      shelfCount: 4
+      withBooks: true
+    tags: ["furniture", "main"]
+
+  # ── Canvas title ──────────────────────────────────────────────────────────────
+  - id: title-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 24
+      y: 24
+    size:
+      width: 180
+      height: 52
+    style:
+      fillStyle: "rgba(15, 23, 42, 0.82)"
+      strokeStyle: "#334155"
+      lineWidth: 2
+    tags: ["labels"]
+
+  - id: title-text
+    context: canvas
+    type: text
+    position:
+      x: 114
+      y: 56
+    anchor: center
+    properties:
+      text: "Living Room"
+    style:
+      fillStyle: "#F1F5F9"
+      fontSize: 18
+      fontWeight: "bold"
+    tags: ["labels"]

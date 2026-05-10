@@ -1,0 +1,238 @@
+viewport:
+  width: 960
+  height: 640
+  fit: contain
+  align: center
+
+camera:
+  position:
+    x: 0
+    y: 5
+    z: 14
+  target:
+    x: 0
+    y: 1.0
+    z: 0
+
+lights:
+  - type: ambient
+    intensity: 0.75
+    color: 16777215
+  - type: directional
+    position:
+      x: 8
+      y: 14
+      z: 10
+    intensity: 0.9
+    color: 16777215
+  - type: directional
+    position:
+      x: -8
+      y: 10
+      z: -4
+    intensity: 0.4
+    color: 16777215
+
+objects:
+  # ── Showroom floor ────────────────────────────────────────────────────────────
+  - id: floor
+    context: threejs
+    type: box
+    position:
+      x: 0
+      y: -0.08
+      z: 0
+    size:
+      width: 26
+      height: 0.16
+      depth: 10
+    material:
+      color: "#F0EEEB"
+      roughness: 0.4
+      metalness: 0.05
+    tags: ["background"]
+
+  # ── Chair ─────────────────────────────────────────────────────────────────────
+  - id: showroom-chair
+    from:
+      path: ../components/furniture.yaml
+      name: chair
+    position:
+      x: -10
+      y: 0
+      z: 0
+    bindings:
+      seatColor: "#D2691E"
+      legColor: "#4A3520"
+      withArmrests: true
+    tags: ["furniture", "main"]
+
+  # ── Table ─────────────────────────────────────────────────────────────────────
+  - id: showroom-table
+    from:
+      path: ../components/furniture.yaml
+      name: table
+    position:
+      x: -5
+      y: 0
+      z: 0
+    bindings:
+      topColor: "#8B6914"
+      legColor: "#5C4A1E"
+      shape: "square"
+    tags: ["furniture", "main"]
+
+  # ── Sofa ──────────────────────────────────────────────────────────────────────
+  - id: showroom-sofa
+    from:
+      path: ../components/furniture.yaml
+      name: sofa
+    position:
+      x: 0
+      y: 0
+      z: 0
+    bindings:
+      fabricColor: "#4A6FA5"
+      cushionCount: 3
+    tags: ["furniture", "main"]
+
+  # ── Bed ───────────────────────────────────────────────────────────────────────
+  - id: showroom-bed
+    from:
+      path: ../components/furniture.yaml
+      name: bed
+    position:
+      x: 5.8
+      y: 0
+      z: 0
+    bindings:
+      frameColor: "#5C3D1E"
+      mattressColor: "#E8E0D4"
+      withPillow: true
+    tags: ["furniture", "main"]
+
+  # ── Shelf ─────────────────────────────────────────────────────────────────────
+  - id: showroom-shelf
+    from:
+      path: ../components/furniture.yaml
+      name: shelf
+    position:
+      x: 10.5
+      y: 0
+      z: 0
+    bindings:
+      woodColor: "#8B6340"
+      shelfCount: 5
+      withBooks: true
+    tags: ["furniture", "main"]
+
+  # ── Label: Chair ──────────────────────────────────────────────────────────────
+  - id: label-chair
+    context: canvas
+    type: text
+    position:
+      x: 108
+      y: 590
+    anchor: center
+    properties:
+      text: "chair"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Label: Table ──────────────────────────────────────────────────────────────
+  - id: label-table
+    context: canvas
+    type: text
+    position:
+      x: 252
+      y: 590
+    anchor: center
+    properties:
+      text: "table"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Label: Sofa ───────────────────────────────────────────────────────────────
+  - id: label-sofa
+    context: canvas
+    type: text
+    position:
+      x: 480
+      y: 590
+    anchor: center
+    properties:
+      text: "sofa"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Label: Bed ────────────────────────────────────────────────────────────────
+  - id: label-bed
+    context: canvas
+    type: text
+    position:
+      x: 706
+      y: 590
+    anchor: center
+    properties:
+      text: "bed"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Label: Shelf ──────────────────────────────────────────────────────────────
+  - id: label-shelf
+    context: canvas
+    type: text
+    position:
+      x: 852
+      y: 590
+    anchor: center
+    properties:
+      text: "shelf"
+    style:
+      fillStyle: "#334155"
+      fontSize: 13
+      fontWeight: "bold"
+    tags: ["labels"]
+
+  # ── Canvas title ──────────────────────────────────────────────────────────────
+  - id: title-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 24
+      y: 24
+    size:
+      width: 240
+      height: 52
+    style:
+      fillStyle: "rgba(15, 23, 42, 0.82)"
+      strokeStyle: "#334155"
+      lineWidth: 2
+    tags: ["labels"]
+
+  - id: title-text
+    context: canvas
+    type: text
+    position:
+      x: 144
+      y: 56
+    anchor: center
+    properties:
+      text: "Furniture Showroom"
+    style:
+      fillStyle: "#F1F5F9"
+      fontSize: 18
+      fontWeight: "bold"
+    tags: ["labels"]
